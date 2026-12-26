@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const analyticsId = 'G-PJR9E7HB77';
-  const consentKey = 'fnc.analytics.v1';
+  const consentKey = 'fnc.analytics.v2';
   const consent = document.getElementById('consent');
   const deny = document.getElementById('denyAnalytics');
   const accept = document.getElementById('acceptAnalytics');
@@ -22,6 +22,15 @@
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
     document.head.appendChild(script);
+    const metricool = document.createElement('script');
+    metricool.async = true;
+    metricool.src = 'https://tracker.metricool.com/resources/be.js';
+    metricool.onload = () => {
+      if (choice === 'yes' && window.beTracker && typeof window.beTracker.t === 'function') {
+        window.beTracker.t({ hash: '61e7fbcb290be65f8849b2a8a1f278b5' });
+      }
+    };
+    document.head.appendChild(metricool);
   }
   function removeAnalyticsCookies() {
     const names = document.cookie.split(';').map(x => x.trim().split('=')[0]).filter(x => x === '_ga' || x.startsWith('_ga_'));
