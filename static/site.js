@@ -56,7 +56,7 @@
   });
   const slider = document.getElementById('compareRange');
   const compare = document.getElementById('compare');
-  slider.addEventListener('input', () => compare.style.setProperty('--split', slider.value + '%'));
+  if (slider && compare) slider.addEventListener('input', () => compare.style.setProperty('--split', slider.value + '%'));
   for (const link of document.querySelectorAll('.mobile-nav a')) {
     link.addEventListener('click', () => { document.querySelector('.mobile-nav').open = false; });
   }
