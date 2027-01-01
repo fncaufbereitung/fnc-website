@@ -6,7 +6,7 @@ app = Flask(__name__)
 def home():
     return render_template("index.html")
 
-SERVICE_PAGES = {"fahrzeugpflege", "innenreinigung", "autopolitur", "komplettaufbereitung", "gewerbekunden"}
+SERVICE_PAGES = {"fahrzeugpflege", "innenreinigung", "autopolitur", "komplettaufbereitung", "gewerbekunden", "leasingrueckgabe"}
 
 @app.route("/<slug>/")
 def service_page(slug):
