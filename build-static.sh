@@ -7,7 +7,7 @@ for file in site.css site.js logo.jpeg car7.jpeg car8.jpeg car9.jpeg car11.jpeg 
   cp "static/$file" dist/static/
 done
 
-for slug in fahrzeugpflege innenreinigung autopolitur komplettaufbereitung gewerbekunden; do
+for slug in fahrzeugpflege innenreinigung autopolitur komplettaufbereitung gewerbekunden leasingrueckgabe; do
   mkdir -p "dist/$slug"
   cp "templates/$slug.html" "dist/$slug/index.html"
 done
